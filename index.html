@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Daftar bangunan disewakan di Kecamatan Purwodadi</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;color:#1f2328;background:#f5f6f8}
+#wrap{max-width:1100px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:22px;margin:0 0 6px;line-height:1.3}
+.navlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:2px 0 10px;border-radius:8px;background:#1a5fb4;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.navlink:hover{background:#174f96}
+.note{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:16px;margin:8px 0 12px}
+.note p{margin:4px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.bar label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#4b535c;flex:1 1 180px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid #c9ced4;border-radius:8px;background:#fff;color:#1f2328}
+#count{font-size:16px;margin:4px 2px 10px;color:#1f2328}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card.maps{border-color:#c2185b;border-width:2px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.wil{font-weight:700;font-size:17px}
+.harga{font-weight:700;font-size:18px;color:#0b6b2f;white-space:nowrap}
+.judul{font-size:15px;color:#4b535c}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:2px 0 4px;font-size:16px}
+dt{color:#5b636d}
+dd{margin:0}
+.kosong{color:#8a8f96;font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#1a5fb4;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn.alt{background:#fff;color:#1a5fb4;border:1px solid #1a5fb4}
+.src{font-size:13.5px;color:#5b636d}
+.badge.r123{background:#e6f4ea;color:#1e6b34}
+.badge{display:inline-block;font-size:12.5px;background:#fde4ef;color:#9c0f4a;border-radius:6px;padding:1px 7px;font-weight:600}
+footer{margin-top:16px;font-size:13.5px;color:#5b636d}
+@media (max-width:600px){
+ h1{font-size:20px}
+ #list{grid-template-columns:1fr}
+ .bar label{flex:1 1 100%}
+ .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <h1>Daftar bangunan disewakan di Kecamatan Purwodadi, Kabupaten Grobogan</h1>
+ <a class="navlink" href="https://MarketAnalystAnemone.github.io/purwodadi/">← Lihat di peta Kec. Purwodadi</a>
+ <div class="note">
+  <p><b>Data dikumpulkan 8 Desember 2026</b> dari Google Maps, Pinhome, Rumah123, 99.co, OLX, properti1.com, ljhimb.com, Ray White, dan Lamudi: 12 bangunan (5 gudang, 3 ruko, 2 rumah, 2 kios). Iklan yang sama di dua portal atau diiklankan dua kali digabung. Iklan berlabel tersewa, apartemen, tanah kosong, dan kamar kos tidak dimasukkan. Harga per bulan ditampilkan per tahun (x 12). Iklan dengan catatan kuning perlu dicek ke pemasang.</p>
+  <p>Harga dan ketersediaan bisa sudah berubah. <b>Selalu konfirmasi ke pemilik atau agen</b> lewat iklan aslinya. Kolom yang kosong ditulis "belum ada data". Satu ruko bisa diiklankan di dua situs.</p>
+ </div>
+ <div class="bar">
+  <label>Jenis bangunan<select id="fWil"></select></label>
+  <label>Urutkan<select id="fSort">
+   <option value="harga">Harga termurah dulu</option>
+   <option value="harga-">Harga termahal dulu</option>
+   <option value="lb-">Bangunan terluas dulu</option>
+  </select></label>
+ </div>
+ <div id="count"></div>
+ <div id="list"></div>
+ <footer>Halaman ini tidak memuat nomor kontak.</footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const D={"tanggal":"2026-12-08","maps":[],"portal":[{"wil":"Ruko","sumber":"Pinhome + properti1.com + Google Maps","judul":"Disewakan Ruko BEBAS BANJIR di Jl A Yani Kuripan, Kota Purwodadi","harga":35000000.0,"lt":90.0,"lb":99.0,"lantai":"2","tag":"","url":"https://www.pinhome.id/disewa/ruko-sekunder/unit/disewakan-ruko-di-jl-a-yani-kuripan-kota-purwodadi-grobogan-jawa-tengah","url2":"https://properti1.com/sewa/ruko/daerah/purwodadi-grobogan","cat":"tersedia 2 unit; alamat Jl. A. Yani Kuripan terkonfirmasi di pin Google Maps"},{"wil":"Ruko","sumber":"Rumah123 + Pinhome + 99.co","judul":"Sewa Ruko Pinggir Jalan Ada Space Parkiran di S Parman Purwodadi Grobogan","harga":80000000.0,"lt":112.0,"lb":100.0,"lantai":"2","tag":"","url":"https://www.rumah123.com/properti/grobogan-purwodadi/sewa-ruko-pinggir-jalan-ada-space-parkiran-di-s-parman-purwodadi-grobogan-shr9932142/","url2":"https://www.pinhome.id/disewa/ruko-sekunder/unit/disewakan-ruko-2-lantai-di-tengah-kota-grobogan-di-sparman","cat":"iklan yang sama muncul 4 kali (digabung); Pinhome memberi label Toroh, deskripsi menyebut dekat Alun-alun Purwodadi"},{"wil":"Ruko","sumber":"OLX","judul":"Disewakan Ruko Strategis di Jl. Ir. Suprapto, Purwodadi","harga":null,"lt":80.0,"lb":80.0,"lantai":"belum jelas","tag":"","url":"https://www.olx.co.id/item/disewakan-ruko-strategis-di-jl-ir-suprapto-purwodadi-iid-948839656","url2":"","cat":"harga di OLX Rp 150 juta tanpa keterangan per bulan/tahun; cek ke pemasang"},{"wil":"Rumah","sumber":"Pinhome","judul":"Disewakan Rumah 1 Lantai 3KT 90m² di Jl.batam No 18","harga":9000000.0,"lt":90.0,"lb":90.0,"lantai":"1","tag":"","url":"https://www.pinhome.id/disewa/rumah-sekunder/unit/disewakan-rumah-di-jlbatam-no-18","url2":"","cat":"harga Rp 750 ribu per bulan x 12"},{"wil":"Rumah","sumber":"Pinhome","judul":"Disewakan Rumah Strategis Purwodadi Surabaya Pusat di Kuripan","harga":55000000.0,"lt":160.0,"lb":160.0,"lantai":"belum jelas","tag":"","url":"https://www.pinhome.id/disewa/rumah-sekunder/unit/disewakan-rumah-di-kuripan","url2":"","cat":"judul juga menyebut 'Surabaya Pusat'; cek lokasi ke pemasang"},{"wil":"Gudang","sumber":"Rumah123 + Ray White + 99.co + OLX + Lamudi","judul":"Gudang dan Kantor Dekat Pasar Induk Purwodadi Grobogan","harga":250000000.0,"lt":2000.0,"lb":950.0,"lantai":"belum jelas","tag":"","url":"https://www.rumah123.com/properti/grobogan-grobogan/gudang-luas-2000-m-dekat-pasar-induk-purwodadi-grobogan-war10383443/","url2":"https://www.raywhite.co.id/properti/561569/gudang-luas-2.000-m-dekat-pasar-induk-purwodadi-grobogan","cat":"iklan yang sama muncul 6 kali (digabung); Rp 250 juta untuk gudang 800 m² + kantor 150 m², Rp 200 juta gudang saja"},{"wil":"Gudang","sumber":"Rumah123 + OLX","judul":"Gudang Bagus & Bersih Ada Kantor Halaman Luas Akses Kontainer di Purwodadi","harga":260000000.0,"lt":1200.0,"lb":800.0,"lantai":"belum jelas","tag":"","url":"https://www.rumah123.com/properti/grobogan-purwodadi/gudang-bagus-bersih-ada-kantor-halaman-luas-akses-kontainer-di-purwodadi-war10439330/","url2":"https://www.olx.co.id/item/gudang-bagus-bersih-ada-kantor-halaman-luas-akses-kontainer-di-purwodadi-iid-947911522","cat":"iklan yang sama muncul 4 kali (digabung); ada kantor 2 lantai 150 m² dan parkir 400 m²"},{"wil":"Gudang","sumber":"OLX","judul":"Disewakan Gudang Dengan Parkir Luas Di Jl. Gajahmada Purwodadi","harga":null,"lt":1200.0,"lb":1200.0,"lantai":"belum jelas","tag":"","url":"https://www.olx.co.id/item/disewakan-gudang-dengan-parkir-luas-di-jl-gajahmada-purwodadi-iid-946967585","url2":"","cat":"harga di OLX Rp 260 juta tanpa keterangan per bulan/tahun; cek ke pemasang; harga dan LT sama dengan gudang 'Akses Kontainer', mungkin bangunan yang sama"},{"wil":"Gudang","sumber":"Rumah123 + 99.co","judul":"Disewakan Gudang Getasrejo, Grobogan","harga":50000000.0,"lt":300.0,"lb":150.0,"lantai":"belum jelas","tag":"","url":"https://www.rumah123.com/properti/grobogan-purwodadi/disewakan-gudang-getasrejo-grobongan-war9328388/","url2":"https://www.rumah123.com/properti/grobogan-godong/disewakan-gudang-pinggir-jalan-raya-getasrejo-grobogan-war9425118/","cat":"Getasrejo masuk Kec. Grobogan, di luar Kec. Purwodadi (portal memberi label Purwodadi); iklan kedua Rp 60 juta untuk gudang yang sama; cek ke pemasang"},{"wil":"Gudang","sumber":"ljhimb.com","judul":"Sewa Gudang Grobogan Purwodadi – 9541","harga":125000000.0,"lt":1000.0,"lb":400.0,"lantai":"2","tag":"","url":"https://ljhimb.com/property/sewa-gudang-grobogan-purwodadi-9541/","url2":"","cat":"harga nego, minimal sewa 2 tahun; lokasi persis tidak tertulis, cek ke pemasang"},{"wil":"Kios","sumber":"OLX","judul":"Disewakan Bangunan Komersial Untuk Toko/Kantor 6x7 meter","harga":null,"lt":90.0,"lb":42.0,"lantai":"belum jelas","tag":"","url":"https://www.olx.co.id/item/disewakan-bangunan-komersial-untuk-tokokantor-6x7-meter-iid-949782168","url2":"","cat":"harga di OLX Rp 15 juta tanpa keterangan per bulan/tahun; cek ke pemasang"},{"wil":"Kios","sumber":"Google Maps","judul":"Kios Disewakan, Jengglong Timur (pin Google Maps)","harga":null,"lt":null,"lb":null,"lantai":"belum jelas","tag":"","url":"https://www.google.com/maps/place/Kios+Disewakan/@-7.083106,110.912439,18z/data=!4m6!3m5!1s0x2e70b1007f1deb95:0x7ecdad4e25fb53cb","url2":"","cat":"harga dan luas tidak tertulis di pin Maps"}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const K='<span class="kosong">belum ada data</span>';
+const rp=v=>v==null?K:'Rp '+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' juta/tahun';
+const m2=v=>v==null?K:v.toLocaleString('id-ID')+' m²';
+const wilName=w=>w;
+const ALL=D.portal.map((r,i)=>({...r,i,maps:false})).concat(D.maps.map((r,i)=>({...r,i:1000+i,maps:true})));
+const wils=[...new Set(ALL.map(r=>r.wil))].sort((a,b)=>ALL.filter(r=>r.wil===b).length-ALL.filter(r=>r.wil===a).length||a.localeCompare(b));
+$('#fWil').innerHTML=`<option value="">Semua jenis (${ALL.length})</option>`+wils.map(w=>`<option value="${esc(w)}">${esc(wilName(w))} (${ALL.filter(r=>r.wil===w).length})</option>`).join('');
+function lantai(v){if(!v)return K;if(/belum/i.test(v))return '<span class="kosong">belum jelas</span>';return esc(v);}
+function card(r){
+ if(r.maps)return `<div class="card maps"><div class="top"><span class="wil">${esc(r.wil)}</span><span class="badge">Google Maps</span></div>
+ <div class="judul">${esc(r.nama)}</div>
+ <dl><dt>Harga</dt><dd>${K}</dd><dt>Luas tanah</dt><dd>${K}</dd><dt>Luas bangunan</dt><dd>${K}</dd></dl>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}" target="_blank" rel="noopener noreferrer">Lihat di Google Maps</a></div>
+ <div class="src">Sumber: Google Maps (agen properti). Harga dan luas belum ada; tanyakan langsung.</div></div>`;
+ return `<div class="card"><div class="top"><span class="wil">${esc(wilName(r.wil))}</span><span class="harga">${rp(r.harga)}</span></div>
+ <div class="judul">${esc(r.judul)}</div>
+ ${r.tag==='ya'?'<div><span class="badge r123">Dekat sekolah (label dari Rumah123)</span></div>':''}
+ <dl><dt>Luas tanah</dt><dd>${m2(r.lt)}</dd><dt>Luas bangunan</dt><dd>${m2(r.lb)}</dd><dt>Lantai</dt><dd>${lantai(r.lantai)}</dd></dl>${r.cat?`<div class="note" style="margin:2px 0;padding:6px 8px;font-size:14px">${esc(r.cat)}</div>`:''}
+ <div class="btns"><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Lihat iklan asli</a>${r.url2?`<a class="btn alt" href="${esc(r.url2)}" target="_blank" rel="noopener noreferrer">Iklan kedua</a>`:''}</div>
+ <div class="src">Sumber: ${esc(r.sumber)}</div></div>`;
+}
+function render(){
+ const w=$('#fWil').value,s=$('#fSort').value;
+ const a=ALL.filter(r=>!w||r.wil===w).slice();
+ const nl=(x,y,f)=>x[f]==null&&y[f]==null?0:x[f]==null?1:y[f]==null?-1:0;
+ a.sort((x,y)=>{if(s==='lb-')return nl(x,y,'lb')||(y.lb-x.lb)||((x.harga??9e12)-(y.harga??9e12));const d=nl(x,y,'harga');if(d)return d;return s==='harga-'?y.harga-x.harga:x.harga-y.harga;});
+ const nm=a.filter(r=>r.maps).length;
+ $('#count').innerHTML=`Menampilkan <b>${a.length}</b> bangunan`+(w?` jenis ${esc(wilName(w))}`:'')+` · ${a.length-nm} dari iklan portal${nm?`, ${nm} dari Google Maps`:''}`+(s==='lb-'?' · yang belum ada data luas ditaruh di akhir':'');
+ $('#list').innerHTML=a.length?a.map(card).join(''):'<div class="card"><div class="judul">Belum ada iklan bangunan disewakan di Kecamatan Purwodadi pada 8 Desember 2026.</div></div>';
+}
+$('#fWil').addEventListener('change',render);$('#fSort').addEventListener('change',render);
+render();
+window.__ruko={ALL,render};
+})();
+</script>
+</body>
+</html>
